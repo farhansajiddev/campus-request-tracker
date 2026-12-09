@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FixIt Campus | Campus Maintenance Request Tracker</title>
+  <meta name="author" content="Farhan Sajid">
+  <meta name="description" content="Report and track campus maintenance requests: electrical, plumbing, Wi-Fi, furniture and more.">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- data.js must load before app.js; "defer" keeps the order and waits for the HTML -->
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="top">
+        <span class="brand-mark" aria-hidden="true">FC</span>
+        <span class="brand-name">FixIt Campus</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="#new-request">New request</a></li>
+          <li><a href="#tracker">Tracker</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Intro + live summary -->
+    <section class="intro" id="summary" aria-labelledby="intro-title">
+      <div class="container">
+        <h1 id="intro-title">Campus maintenance requests, in one place</h1>
+        <p class="lead">
+          Report a broken socket, a leaking tap or dead Wi-Fi in a few seconds, then follow it
+          until it is fixed. Facilities staff can see what is overdue at a glance.
+        </p>
+
+        <h2 class="visually-hidden">Request summary</h2>
+        <ul class="stats" aria-label="Request counts. Select a count to filter the tracker.">
+          <li><button type="button" class="stat" data-stat="all"><span class="stat-num" id="stat-total">0</span><span class="stat-label">Total</span></button></li>
+          <li><button type="button" class="stat stat-open" data-stat="Open"><span class="stat-num" id="stat-open">0</span><span class="stat-label">Open</span></button></li>
+          <li><button type="button" class="stat stat-progress" data-stat="In progress"><span class="stat-num" id="stat-progress">0</span><span class="stat-label">In progress</span></button></li>
+          <li><button type="button" class="stat stat-resolved" data-stat="Resolved"><span class="stat-num" id="stat-resolved">0</span><span class="stat-label">Resolved</span></button></li>
+          <li><button type="button" class="stat stat-overdue" data-stat="overdue"><span class="stat-num" id="stat-overdue">0</span><span class="stat-label">Overdue</span></button></li>
+        </ul>
+
+        <div class="breakdown">
+          <h3>Unresolved requests by category</h3>
+          <ul class="bars" id="category-bars"></ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="container layout">
+      <!-- New request form -->
+      <section class="panel form-panel" id="new-request" aria-labelledby="form-title">
+        <h2 id="form-title">Report a problem</h2>
+        <p class="hint">Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+
+        <form id="request-form" class="request-form">
+          <div class="field-grid">
+            <div class="field">
+              <label for="reporter">Your name <span aria-hidden="true">*</span></label>
+              <input id="reporter" name="reporter" type="text" autocomplete="name"
+                     required minlength="3" maxlength="40">
+            </div>
+
+            <div class="field">
+              <label for="email">Campus email <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email"
+                     required pattern="[^@\s]+@([A-Za-z0-9\-]+\.)*edu(\.[a-z]{2})?"
+                     placeholder="name@campus.edu.pk" aria-describedby="email-help">
+              <small id="email-help" class="help">Must be a university address (.edu or .edu.pk).</small>
+            </div>
+
+            <div class="field field-wide">
+              <label for="title">Short title <span aria-hidden="true">*</span></label>
+              <input id="title" name="title" type="text" required minlength="5" maxlength="60"
+                     placeholder="e.g. Ceiling fan not working">
+            </div>
+
+            <div class="field">
+              <label for="category">Category <span aria-hidden="true">*</span></label>
+              <select id="category" name="category" required>
+                <option value="">Choose a category</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="building">Building <span aria-hidden="true">*</span></label>
+              <select id="building" name="building" required>
+                <option value="">Choose a building</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="room">Room or area <span aria-hidden="true">*</span></label>
+              <input id="room" name="room" type="text" required maxlength="20"
+                     pattern="[A-Za-z0-9][A-Za-z0-9 \-]{0,19}"
+                     placeholder="e.g. B-204" aria-describedby="room-help">
+              <small id="room-help" class="help">Letters, numbers, spaces and hyphens only.</small>
+            </div>
+
+            <div class="field">
+              <label for="visit-date">Preferred visit date</label>
+              <input id="visit-date" name="visitDate" type="date" aria-describedby="visit-help">
+              <small id="visit-help" class="help">Optional. Today up to 30 days ahead.</small>
+            </div>
+
+            <div class="field field-wide">
+              <label class="check">
+                <input id="safety" name="safety" type="checkbox">
+                This is a safety hazard (sparks, burning smell, flooding, gas)
+              </label>
+            </div>
+
+            <fieldset class="field field-wide priority-group">
+              <legend>Priority <span aria-hidden="true">*</span></legend>
+              <div class="radio-row">
+                <label class="radio"><input type="radio" name="priority" value="Low" required> Low</label>
+                <label class="radio"><input type="radio" name="priority" value="Medium"> Medium</label>
+                <label class="radio"><input type="radio" name="priority" value="High"> High</label>
+                <label class="radio"><input type="radio" name="priority" value="Urgent"> Urgent</label>
+              </div>
+              <p class="sla-preview" id="sla-preview" aria-live="polite">Pick a priority to see the target response date.</p>
+            </fieldset>
+
+            <div class="field field-wide">
+              <label for="description">Describe the problem <span aria-hidden="true">*</span></label>
+              <textarea id="description" name="description" rows="4" required
+                        minlength="20" maxlength="400" aria-describedby="desc-count"></textarea>
+              <small class="help" id="desc-count">0 / 400 characters (at least 20)</small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit request</button>
+            <button type="reset" class="btn btn-ghost">Clear form</button>
+          </div>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Tracker -->
+      <section class="panel tracker-panel" id="tracker" aria-labelledby="tracker-title">
+        <div class="tracker-head">
+          <h2 id="tracker-title">Request tracker</h2>
+          <button type="button" class="btn btn-small btn-ghost" id="reset-data">Reset sample data</button>
+        </div>
+
+        <form class="filters" id="filter-form" role="search" aria-label="Filter requests">
+          <div class="field filter-search">
+            <label for="search">Search</label>
+            <input id="search" name="search" type="search" placeholder="ID, title, room, name…">
+          </div>
+          <div class="field">
+            <label for="filter-status">Status</label>
+            <select id="filter-status" name="status">
+              <option value="all">All statuses</option>
+              <option>Open</option>
+              <option>In progress</option>
+              <option>Resolved</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category" name="category">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-priority">Priority</label>
+            <select id="filter-priority" name="priority">
+              <option value="all">All priorities</option>
+              <option>Urgent</option>
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sort">Sort by</label>
+            <select id="sort" name="sort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="priority">Priority (urgent first)</option>
+              <option value="due">Due date (soonest first)</option>
+            </select>
+          </div>
+          <div class="field filter-end">
+            <label class="check"><input id="overdue-only" name="overdueOnly" type="checkbox"> Overdue only</label>
+            <button type="reset" class="btn btn-small btn-ghost">Clear filters</button>
+          </div>
+        </form>
+
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+
+        <ul class="request-list" id="request-list"></ul>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <p><strong>No requests match these filters.</strong></p>
+          <p>Try a different search term, or clear the filters.</p>
+          <button type="button" class="btn btn-small btn-primary" id="empty-clear">Clear filters</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- About -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title">About this tracker</h2>
+        <div class="about-grid">
+          <article>
+            <h3>Who it is for</h3>
+            <p>Students and staff who spot a problem on campus, and the facilities coordinator
+               who has to decide what gets fixed first.</p>
+          </article>
+          <article>
+            <h3>How it works</h3>
+            <ol>
+              <li>Report the problem with its location and priority.</li>
+              <li>The app sets a target date from the priority.</li>
+              <li>Staff move it from Open to In progress to Resolved.</li>
+            </ol>
+          </article>
+          <article>
+            <h3>Response targets</h3>
+            <table class="sla-table">
+              <caption class="visually-hidden">Target response time by priority</caption>
+              <thead><tr><th scope="col">Priority</th><th scope="col">Target</th></tr></thead>
+              <tbody id="sla-table-body"></tbody>
+            </table>
+          </article>
+          <article>
+            <h3>House rules</h3>
+            <ul>
+              <li>Safety hazards are always raised to <strong>Urgent</strong>.</li>
+              <li>Only one unresolved request per room and category. If one exists, the form points you to it.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>FixIt Campus, Assignment 1 (Idea #13: Campus Management Request Tracker). Built by Farhan Sajid, CMS ID 504286, NUST SEECS.</p>
+      <p>Runs entirely in your browser; data is kept in this browser only.</p>
+    </div>
+  </footer>
+</body>
+</html>
