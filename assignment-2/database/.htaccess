@@ -1,0 +1,2 @@
+# Block web access (matters when the whole project sits inside XAMPP htdocs)
+Require all denied

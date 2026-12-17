@@ -1,5 +1,14 @@
 # FixIt Campus: Campus Maintenance Request Tracker
 
+| Assignment | Folder | How to run |
+|---|---|---|
+| **1. Client-side web app** (HTML, CSS, JavaScript) | this folder (root) | Live: https://farhansajiddev.github.io/campus-request-tracker/ |
+| **2. PHP and Fetch app** (PHP, PDO, SQLite, JSON, fetch) | [`assignment-2/`](assignment-2/) | Local server, see [`assignment-2/README.md`](assignment-2/README.md) |
+
+---
+
+# Assignment 1
+
 **Assignment 1, Client-side web application**
 **Assigned idea:** #13, Campus Management Request Tracker
 **Student:** Farhan Sajid  
