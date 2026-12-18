@@ -58,12 +58,14 @@ export function CommentForm({ requestId, onAdded }) {
   return (
     <form className="comment-form" onSubmit={handleSubmit}>
       <label htmlFor="comment-text">Add a comment</label>
-      <textarea id="comment-text" rows={3} required minLength={2} maxLength={300} value={text}
+      <textarea id="comment-text" rows={3} maxLength={300} value={text}
                 aria-invalid={error ? true : undefined} aria-describedby={error ? "comment-error" : "comment-help"}
                 onChange={e => { setText(e.target.value); setError(""); }} />
       <small id="comment-help" className="help">{text.trim().length} / 300 characters</small>
       {error && <small id="comment-error" className="field-error">{error}</small>}
-      <button type="submit" className="btn btn-small btn-primary" disabled={saving}>{saving ? "Posting…" : "Post comment"}</button>
+      <button type="submit" className="btn btn-small btn-primary" disabled={saving || text.trim().length < 2}>
+        {saving ? "Posting…" : "Post comment"}
+      </button>
     </form>
   );
 }
