@@ -4,6 +4,9 @@
 |---|---|---|
 | **1. Client-side web app** (HTML, CSS, JavaScript) | this folder (root) | Live: https://farhansajiddev.github.io/campus-request-tracker/ |
 | **2. PHP and Fetch app** (PHP, PDO, SQLite, JSON, fetch) | [`assignment-2/`](assignment-2/) | Local server, see [`assignment-2/README.md`](assignment-2/README.md) |
+| **3. Full-stack MERN app** (React, Express, MongoDB) | [`assignment-3/`](assignment-3/) | Local demo, see [`assignment-3/README.md`](assignment-3/README.md) |
+
+Each stage is also tagged: `assignment-1`, `assignment-2`, `assignment-3`.
 
 ---
 
