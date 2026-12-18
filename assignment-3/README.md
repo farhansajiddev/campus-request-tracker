@@ -43,7 +43,7 @@ It also adds **role-aware pages**, **server-side search and filters**, a richer 
 | Search / filter + summary view | Server-side search (text or REQ number), filters for status, category, priority, building, overdue and "mine", sorting and pages. The summary shows counts by status, overdue, unresolved by category **and building**, and average resolution time |
 | **New feature beyond Assignment 2** | **Activity timeline and comments:** every request records when it was reported, edited and moved between statuses (with an optional staff note). The reporter and staff can talk in comments. A new **request detail page** shows it all |
 | Tests for normal and unauthorized operations | 32 API tests in `server/tests/api.test.js` (`npm test`), all passing |
-| Three stages kept in GitHub | Folders (root = 1, `assignment-2/`, `assignment-3/`) **and** tags `assignment-1`, `assignment-2`, `assignment-3` |
+| Three stages kept in GitHub | Folders (root = 1, `assignment-2/`, `assignment-3/`) **and** branches `assignment-1`, `assignment-2`, `assignment-3` |
 
 ## Roles
 

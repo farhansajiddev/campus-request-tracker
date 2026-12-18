@@ -6,7 +6,7 @@
 | **2. PHP and Fetch app** (PHP, PDO, SQLite, JSON, fetch) | [`assignment-2/`](assignment-2/) | Local server, see [`assignment-2/README.md`](assignment-2/README.md) |
 | **3. Full-stack MERN app** (React, Express, MongoDB) | [`assignment-3/`](assignment-3/) | Local demo, see [`assignment-3/README.md`](assignment-3/README.md) |
 
-Each stage is also tagged: `assignment-1`, `assignment-2`, `assignment-3`.
+Each stage is also kept as its own branch: [`assignment-1`](https://github.com/farhansajiddev/campus-request-tracker/tree/assignment-1), [`assignment-2`](https://github.com/farhansajiddev/campus-request-tracker/tree/assignment-2), [`assignment-3`](https://github.com/farhansajiddev/campus-request-tracker/tree/assignment-3).
 
 ---
 
